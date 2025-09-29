@@ -1,11 +1,13 @@
-export default function PostCard({ titulo, cuerpo, id }) {
+export default function PostCard({ post }) {
+  const { title, body } = post;
+
   return (
-    <div className="card h-100 shadow-sm">
-      <div className="card-body d-flex flex-column">
-        <h5 className="card-title text-capitalize">{titulo}</h5>
-        <p className="card-text flex-grow-1">{cuerpo}</p>
-        <span className="badge text-bg-secondary align-self-start">ID: {id}</span>
-      </div>
-    </div>
+    <article className="card" tabIndex={0}>
+      <h2 className="card-title">{title}</h2>
+      <p className="card-body">{body}</p>
+      <button className="btn-link" aria-label={`Leer publicación: ${title}`}>
+        Leer más
+      </button>
+    </article>
   );
 }
